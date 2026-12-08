@@ -1,0 +1,289 @@
+"use strict";
+
+const login = document.getElementById("login");
+const editor = document.getElementById("editor");
+const form = document.getElementById("content-form");
+const message = document.getElementById("message");
+let content;
+let revision;
+
+function showMessage(text, isError = false) {
+    message.textContent = text;
+    message.className = isError ? "error" : "success";
+}
+
+async function request(url, options) {
+    const response = await fetch(url, options);
+    const data = await response.json();
+    if (!response.ok) {
+        const error = new Error(data.error || `Request failed (${response.status}).`);
+        error.status = response.status;
+        error.revision = data.revision;
+        throw error;
+    }
+    return data;
+}
+
+function field(container, labelText, value, onChange, multiline = false) {
+    const label = document.createElement("label");
+    label.textContent = labelText;
+    const input = document.createElement(multiline ? "textarea" : "input");
+    input.value = value;
+    input.addEventListener("input", () => onChange(input.value));
+    label.append(input);
+    container.append(label);
+    return input;
+}
+
+function render() {
+    const projects = document.getElementById("project-fields");
+    projects.replaceChildren();
+
+    content.projects.forEach((project) => {
+        project.mediaVideos ||= {};
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = project.title;
+        details.append(summary);
+        field(details, "Title", project.title, (value) => { project.title = value; summary.textContent = value; });
+        field(details, "Category", project.category, (value) => { project.category = value; });
+        field(details, "Description", project.description, (value) => { project.description = value; }, true);
+        const heading = document.createElement("h3");
+        heading.textContent = "Images and videos";
+        details.append(heading);
+        const mediaList = document.createElement("ul");
+        mediaList.className = "media-list";
+        details.append(mediaList);
+        const mediaNote = document.createElement("p");
+        mediaNote.className = "note";
+        mediaNote.textContent = "Files are public. Choose PNG, JPG, WebP, GIF, MP4, WebM or MOV; maximum 50 MB per file.";
+        details.append(mediaNote);
+        const uploadStatus = document.createElement("p");
+        uploadStatus.className = "upload-status note";
+        uploadStatus.setAttribute("role", "status");
+        let uploading = false;
+
+        function renderMedia() {
+            mediaList.replaceChildren();
+            project.media.forEach((url, index) => {
+                const item = document.createElement("li");
+                const isVideo = /\.(mp4|webm|mov)(?:[?#]|$)/i.test(url);
+                const name = document.createElement("span");
+                const fileName = url.split("/").pop().split("?")[0];
+                name.textContent = /^[0-9a-f]{8}-[0-9a-f-]{27}\./i.test(fileName)
+                    ? `Uploaded ${/\.(mp4|webm|mov)$/i.test(fileName) ? "video" : "image"} ${index + 1}`
+                    : fileName;
+                const remove = document.createElement("button");
+                remove.type = "button";
+                remove.className = "secondary";
+                remove.textContent = "Remove";
+                remove.disabled = uploading;
+                remove.setAttribute("aria-label", `Remove ${name.textContent}`);
+                remove.addEventListener("click", () => {
+                    project.media.splice(index, 1);
+                    delete project.mediaVideos[url];
+                    renderMedia();
+                });
+                if (!isVideo && url.startsWith("https://")) {
+                    const preview = document.createElement("img");
+                    preview.src = url;
+                    preview.alt = "";
+                    preview.className = "media-preview";
+                    item.append(preview);
+                }
+                item.append(name);
+                if (!isVideo) {
+                    const videoInput = document.createElement("input");
+                    videoInput.type = "file";
+                    videoInput.accept = ".mp4,.webm,.mov";
+                    videoInput.hidden = true;
+                    const videoButton = document.createElement("button");
+                    videoButton.type = "button";
+                    videoButton.className = "secondary";
+                    videoButton.textContent = project.mediaVideos[url] ? "Replace video" : "Add video";
+                    videoButton.setAttribute("aria-label", `${videoButton.textContent} for ${name.textContent}`);
+                    videoButton.addEventListener("click", () => videoInput.click());
+                    videoInput.addEventListener("change", async () => {
+                        const file = videoInput.files[0];
+                        if (!file) return;
+                        if (!/\.(mp4|webm|mov)$/i.test(file.name) || !file.size || file.size > 50 * 1024 * 1024) {
+                            showMessage("Choose a non-empty MP4, WebM or MOV video up to 50 MB.", true);
+                            return;
+                        }
+                        const buttons = form.querySelectorAll("button");
+                        buttons.forEach((button) => { button.disabled = true; });
+                        uploading = true;
+                        showMessage("Uploading video...");
+                        try {
+                            const ext = file.name.split(".").pop().toLowerCase();
+                            const result = await request(`/api/upload?ext=${encodeURIComponent(ext)}`, { method: "POST", body: file });
+                            project.mediaVideos[url] = result.url;
+                            showMessage("Video uploaded. Save or publish to keep the pairing.");
+                        } catch (error) {
+                            showMessage(error.message, true);
+                        } finally {
+                            uploading = false;
+                            buttons.forEach((button) => { button.disabled = false; });
+                            renderMedia();
+                        }
+                    });
+                    item.append(videoButton, videoInput);
+                    if (project.mediaVideos[url]) {
+                        const removeVideo = document.createElement("button");
+                        removeVideo.type = "button";
+                        removeVideo.className = "secondary";
+                        removeVideo.textContent = "Remove video";
+                        removeVideo.setAttribute("aria-label", `Remove video for ${name.textContent}`);
+                        removeVideo.addEventListener("click", () => {
+                            delete project.mediaVideos[url];
+                            renderMedia();
+                        });
+                        item.append(removeVideo);
+                    }
+                }
+                item.append(remove);
+                mediaList.append(item);
+            });
+        }
+
+        function addUploadButton(label, accepted, isApk = false) {
+            const input = document.createElement("input");
+            input.type = "file";
+            input.accept = accepted;
+            input.multiple = !isApk;
+            input.hidden = true;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = label;
+            button.addEventListener("click", () => input.click());
+            input.addEventListener("change", async () => {
+                const files = Array.from(input.files);
+                if (!files.length) return;
+                const allowed = isApk ? /\.(apk)$/i : /\.(png|jpe?g|webp|gif|mp4|webm|mov)$/i;
+                const invalid = files.find((file) => !allowed.test(file.name) || !file.size || file.size > 50 * 1024 * 1024);
+                if (invalid) {
+                    const error = `${invalid.name}: choose a supported, non-empty file up to 50 MB.`;
+                    uploadStatus.textContent = error;
+                    showMessage(error, true);
+                    input.value = "";
+                    return;
+                }
+                if (!isApk && project.media.length + files.length > 100) {
+                    const error = "A project can contain at most 100 images and videos.";
+                    uploadStatus.textContent = error;
+                    showMessage(error, true);
+                    input.value = "";
+                    return;
+                }
+                const buttons = form.querySelectorAll("button");
+                buttons.forEach((item) => { item.disabled = true; });
+                uploading = true;
+                let uploaded = 0;
+                uploadStatus.textContent = `Uploading ${files.length} file(s)...`;
+                showMessage("Uploading files...");
+                try {
+                    for (const file of files) {
+                        const ext = file.name.split(".").pop().toLowerCase();
+                        const result = await request(`/api/upload?ext=${encodeURIComponent(ext)}`, { method: "POST", body: file });
+                        if (isApk) {
+                            project.downloadUrl = result.url;
+                            apkUrl.value = result.url;
+                        } else {
+                            project.media.push(result.url);
+                            renderMedia();
+                        }
+                        uploaded += 1;
+                        uploadStatus.textContent = `Uploaded ${uploaded} of ${files.length} file(s).`;
+                    }
+                    uploadStatus.textContent = "Upload complete. Save or publish to update the project.";
+                    showMessage(uploadStatus.textContent);
+                } catch (error) {
+                    uploadStatus.textContent = `${uploaded} of ${files.length} file(s) uploaded. ${error.message} Save the draft to keep successful uploads.`;
+                    showMessage(uploadStatus.textContent, true);
+                } finally {
+                    uploading = false;
+                    buttons.forEach((item) => { item.disabled = false; });
+                    renderMedia();
+                    input.value = "";
+                }
+            });
+            details.append(button, input);
+        }
+
+        renderMedia();
+        addUploadButton("Upload images and videos from PC", ".png,.jpg,.jpeg,.webp,.gif,.mp4,.webm,.mov");
+        details.append(uploadStatus);
+        const apkUrl = field(details, "Free Android APK URL", project.downloadUrl, (value) => { project.downloadUrl = value; });
+        addUploadButton("Upload free APK from PC", ".apk", true);
+        field(details, "Hosted Godot web game HTTPS URL", project.playUrl, (value) => { project.playUrl = value; });
+        projects.append(details);
+    });
+}
+
+async function loadContent() {
+    const data = await request("/api/content");
+    content = data.content;
+    revision = data.revision;
+    render();
+    login.hidden = true;
+    editor.hidden = false;
+}
+
+login.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const submit = login.querySelector("button");
+    submit.disabled = true;
+    try {
+        const values = new FormData(login);
+        await request("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: values.get("email"), password: values.get("password") }),
+        });
+        login.reset();
+        await loadContent();
+        showMessage("Signed in.");
+    } catch (error) {
+        showMessage(error.message, true);
+    } finally {
+        submit.disabled = false;
+    }
+});
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const action = event.submitter?.value === "publish" ? "publish" : "save";
+    const buttons = form.querySelectorAll("button");
+    buttons.forEach((button) => { button.disabled = true; });
+    showMessage(action === "publish" ? "Publishing..." : "Saving...");
+    try {
+        const result = await request(`/api/${action}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ content, revision }),
+        });
+        revision = result.revision;
+        showMessage(result.message);
+    } catch (error) {
+        if (error.revision) revision = error.revision;
+        showMessage(error.message, true);
+    } finally {
+        buttons.forEach((button) => { button.disabled = false; });
+    }
+});
+
+document.getElementById("logout").addEventListener("click", async () => {
+    try {
+        await request("/api/logout", { method: "POST" });
+        editor.hidden = true;
+        login.hidden = false;
+        showMessage("Signed out.");
+    } catch (error) {
+        showMessage(error.message, true);
+    }
+});
+
+loadContent().catch((error) => {
+    login.hidden = false;
+    if (error.status !== 401) showMessage(error.message, true);
+});

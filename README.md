@@ -16,6 +16,16 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Private website editor
+
+Run `npm run website-admin` and open [http://127.0.0.1:4179](http://127.0.0.1:4179) on this PC. Sign in with the admin account from the separate **IAM ANIMATED Website** Supabase project. The tool listens only on loopback; protect your Windows account and do not share your browser session.
+
+The editor changes project cards and their media, not the homepage panels. In a project card, use **Upload images and videos from PC** to select files, then use **Add video** next to a cover image to upload its video. Visitors can click that cover to play its video. Remove items with the adjacent **Remove** button. Uploads use the website project's public `website-media` bucket (50 MB per file). Save or publish after uploading. Public files can be accessed by anyone with their links, even after removal from a card. Do not upload paid games or confidential files there. A Godot web build needs separate HTTPS web hosting; enter its address in the project editor to offer an embedded player and a separate link. The game host must support embedding and the export's browser requirements. Payments and purchase access are not implemented.
+
+**Save draft** only updates `content/website.json` on this PC. **Publish website** saves the draft first, then creates a commit containing only that file and pushes it to `origin/main`, after checking that local and remote `main` match and that the file has no staged changes. The hosting provider must then build and deploy the commit. If publishing fails, the draft remains saved locally; if the push fails after a commit, review Git before retrying.
+
+Before the first publish, review and deploy the website/editor code and content file. This repository currently also contains separate unpublished store work; do not include it without reviewing it. The editor will not commit an untracked content file. Configure the local-only `website-admin/config.local.json` with the website project URL, publishable key, and administrator user ID; never use a Supabase secret/service-role key. The bucket must be public for media playback, while its insert policy must restrict uploads to that administrator. The local configuration file is ignored by Git.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

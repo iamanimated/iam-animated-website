@@ -4,41 +4,22 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Rocket,
-  Mail,
-  Star,
-  Gamepad2,
+  Box,
   Film,
-  Palette,
+  Gamepad2,
+  Server,
+  Skull,
+  Star,
+  Store,
 } from "lucide-react";
 
 import MovingStars from "./MovingStars";
+import { projects } from "@/lib/projects";
+import website from "@/content/website.json";
+
+const projectIcons = [Store, Gamepad2, Film, Skull, Box, Box, Server];
 
 export default function IAMAnimatedWebsite() {
-  const galleryImages = [
-    "/images/Level_1.png",
-    "/images/Level_2.png",
-    "/images/Level_3.png",
-    "/images/Level_4.png",
-    "/images/Level_5.png",
-    "/images/Level_6.png",
-    "/images/Level_7.png",
-    "/images/Level_8.png",
-    "/images/Level_9.png",
-    "/images/Level_10.png",
-    "/images/Level_11.png",
-    "/images/Level_12.png",
-  ];
-
-  const levelLinks = [
-    "https://www.youtube.com/watch?v=IJ1cSGjawDU",
-    "https://www.youtube.com/watch?v=tVAGfe_KtlE",
-    "https://www.youtube.com/watch?v=skOL2IerA4s",
-    "https://www.youtube.com/watch?v=Tr3-8T00t2A",
-    "https://www.youtube.com/watch?v=vHPlbUq7Aas",
-    "https://www.youtube.com/watch?v=e2R2p40g41I",
-  ];
-
   return (
     <main className="relative min-h-screen bg-black text-white overflow-x-hidden">
       <MovingStars />
@@ -119,13 +100,12 @@ export default function IAMAnimatedWebsite() {
           </h1>
 
           <p className="mx-auto mb-12 max-w-3xl text-2xl text-slate-300">
-            A creative universe for games, animation, digital products,
-            cinematic stories, and future technology.
+            {website.heroDescription}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-6">
             <Link
-              href="/dimension-walker"
+              href="#gallery"
               className="rounded-2xl bg-cyan-500 px-10 py-5 text-xl font-bold text-black shadow-[0_0_30px_rgba(0,255,255,0.5)] transition hover:scale-105 hover:bg-cyan-400"
             >
               Explore Projects 🚀
@@ -147,23 +127,6 @@ export default function IAMAnimatedWebsite() {
               WhatsApp IAM ANIMATED™
             </a>
 
-            <a
-              href="https://www.youtube.com/@IAMANIMATED"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-2xl bg-red-500 px-10 py-5 text-xl font-bold text-white transition hover:scale-105 hover:bg-red-400"
-            >
-              Watch Gameplay
-            </a>
-
-            <a
-              href="https://www.youtube.com/@IAMANIMATED?sub_confirmation=1"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-2xl border border-cyan-500/40 px-10 py-5 text-xl font-bold transition hover:bg-cyan-500 hover:text-black"
-            >
-              Follow IAM ANIMATED™
-            </a>
           </div>
         </div>
       </section>
@@ -181,74 +144,20 @@ export default function IAMAnimatedWebsite() {
             </h2>
           </div>
 
-          <div className="grid gap-10 md:grid-cols-3">
-            {/* CARD 1 */}
-            <div className="rounded-3xl border border-cyan-500/20 bg-gradient-to-b from-cyan-500/5 to-blue-900/10 p-10">
-              <Gamepad2 className="mb-6 h-12 w-12 text-cyan-400" />
-
-              <p className="mb-4 text-sm tracking-[0.3em] text-cyan-300">
-                2D ACTION PLATFORMER
-              </p>
-
-              <h3 className="mb-6 text-4xl font-black">
-                IAM: THE DIMENSION WALKER™
-              </h3>
-
-              <p className="mb-8 text-slate-300">
-                A cinematic 2D action-platformer where IAM walks through
-                dangerous dimensions, unlocks abilities, battles enemies, and
-                survives impossible stages.
-              </p>
-
-              <span className="rounded-full border border-cyan-500/30 px-5 py-2 text-cyan-300">
-                In Development
-              </span>
-            </div>
-
-            {/* CARD 2 */}
-            <div className="rounded-3xl border border-cyan-500/20 bg-gradient-to-b from-cyan-500/5 to-blue-900/10 p-10">
-              <Film className="mb-6 h-12 w-12 text-cyan-400" />
-
-              <p className="mb-4 text-sm tracking-[0.3em] text-cyan-300">
-                CINEMATIC STORY CONCEPT
-              </p>
-
-              <h3 className="mb-6 text-4xl font-black">
-                The Forgotten Flame™
-              </h3>
-
-              <p className="mb-8 text-slate-300">
-                An epic animated storytelling project built around mystery,
-                power, memory, and the rise of a forgotten guardian.
-              </p>
-
-              <span className="rounded-full border border-cyan-500/30 px-5 py-2 text-cyan-300">
-                Concept / Pilot
-              </span>
-            </div>
-
-            {/* CARD 3 */}
-            <div className="rounded-3xl border border-cyan-500/20 bg-gradient-to-b from-cyan-500/5 to-blue-900/10 p-10">
-              <Palette className="mb-6 h-12 w-12 text-cyan-400" />
-
-              <p className="mb-4 text-sm tracking-[0.3em] text-cyan-300">
-                DIGITAL PRODUCTS
-              </p>
-
-              <h3 className="mb-6 text-4xl font-black">
-                IAM ANIMATED™ Assets
-              </h3>
-
-              <p className="mb-8 text-slate-300">
-                Wallpapers, templates, game assets, cinematic packs, and future
-                creative resources.
-              </p>
-
-              <span className="rounded-full border border-cyan-500/30 px-5 py-2 text-cyan-300">
-                Growing
-              </span>
-            </div>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project, index) => {
+              const Icon = projectIcons[index] ?? Box;
+              return (
+                <div key={project.slug} className={`rounded-3xl border border-cyan-500/20 bg-gradient-to-b from-cyan-500/10 to-blue-900/10 p-8 ${project.slug === "developer-console" ? "md:col-span-2 lg:col-span-3" : ""}`}>
+                  <Icon className="mb-6 h-12 w-12 text-cyan-400" />
+                  <p className="mb-3 text-sm font-bold tracking-[0.25em] text-cyan-300">{project.category}</p>
+                  <h3 className="mb-4 text-3xl font-black">{project.title}</h3>
+                  <p className="text-slate-300">{project.description}</p>
+                </div>
+              );
+            })}
           </div>
+
         </div>
       </section>
 
@@ -257,65 +166,45 @@ export default function IAMAnimatedWebsite() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-20 text-center">
             <p className="mb-4 text-lg font-bold tracking-[0.3em] text-cyan-400">
-              GAMEPLAY GALLERY
+              PROJECT GALLERY
             </p>
 
             <h2 className="mb-6 text-4xl md:text-6xl font-black">
-              THE DIMENSION WALKER™
+              Explore the IAM ANIMATED Universe
             </h2>
 
             <p className="mx-auto max-w-4xl text-2xl text-slate-300">
-              Explore cinematic dimensions, boss fights, action gameplay,
-              futuristic worlds, and the evolving universe of IAM ANIMATED™.
+              Open a project to explore its story, media, and future updates.
             </p>
           </div>
 
-          <div className="grid gap-10 md:grid-cols-3">
-            {galleryImages.map((image, i) => (
-              <div
-                key={i}
-                className="overflow-hidden rounded-3xl border border-cyan-500/20 bg-gradient-to-b from-cyan-500/5 to-blue-900/10"
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project) => (
+              <article
+                key={project.slug}
+                className="flex flex-col rounded-3xl border border-cyan-500/20 bg-gradient-to-b from-cyan-500/10 to-blue-900/10 p-8"
               >
-                <div className="relative h-64 w-full overflow-hidden">
-                  <Image
-                    src={image}
-                    alt={`Level ${i + 1}`}
-                    fill
-                    className="object-cover transition duration-500 hover:scale-110"
-                  />
-                </div>
-
-                <div className="p-8">
-                  <h3 className="mb-4 text-2xl font-black">
-                    Level {i + 1}
-                  </h3>
-
-                  <p className="mb-8 text-lg text-slate-300">
-                    Gameplay screenshot from IAM: THE DIMENSION WALKER™
-                    showcasing dimensional exploration, combat, and cinematic
-                    environments.
-                  </p>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const url = levelLinks[i];
-
-                      if (!url) {
-                        alert("This level gameplay is coming soon.");
-                        return;
-                      }
-
-                      window.location.href = url;
-                    }}
-                    className="rounded-2xl border border-cyan-400/30 px-6 py-4 text-xl font-bold text-cyan-300 transition hover:bg-cyan-400 hover:text-black"
-                  >
-                    {i < levelLinks.length
-                      ? `Watch Level ${i + 1} →`
-                      : "Coming Soon"}
-                  </button>
-                </div>
-              </div>
+                <Image
+                  src="/images/iam_logo.png"
+                  alt="IAM ANIMATED logo"
+                  width={72}
+                  height={72}
+                  className="mb-6 rounded-2xl shadow-[0_0_25px_rgba(0,255,255,0.35)]"
+                />
+                <p className="mb-3 text-sm font-bold tracking-[0.25em] text-cyan-300">
+                  {project.category}
+                </p>
+                <h3 className="mb-4 text-3xl font-black">{project.title}</h3>
+                <p className="mb-8 flex-1 text-slate-300">{project.description}</p>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-2xl bg-cyan-500 px-6 py-3 font-bold text-black transition hover:bg-cyan-400"
+                >
+                  View {project.title}
+                </Link>
+              </article>
             ))}
           </div>
         </div>
@@ -324,12 +213,10 @@ export default function IAMAnimatedWebsite() {
       {/* ABOUT */}
       <section id="about" className="px-6 py-24">
         <div className="mx-auto max-w-5xl text-center">
-          <h2 className="mb-10 text-4xl md:text-6xl font-black">ABOUT IAM ANIMATED™</h2>
+          <h2 className="mb-10 text-4xl md:text-6xl font-black">{website.aboutTitle}</h2>
 
           <p className="text-2xl leading-relaxed text-slate-300">
-            IAM ANIMATED™ is a futuristic creative brand focused on games,
-            animation, storytelling, cinematic worlds, apps, digital products,
-            and next-generation entertainment experiences.
+            {website.aboutDescription}
           </p>
         </div>
       </section>
@@ -337,11 +224,10 @@ export default function IAMAnimatedWebsite() {
       {/* STORE */}
       <section id="store" className="px-6 py-24">
         <div className="mx-auto max-w-5xl text-center">
-          <h2 className="mb-10 text-4xl md:text-6xl font-black">FUTURE STORE</h2>
+          <h2 className="mb-10 text-4xl md:text-6xl font-black">{website.storeTitle}</h2>
 
           <p className="mb-10 text-2xl text-slate-300">
-            Digital templates, game assets, wallpapers, creative packs,
-            merchandise, and official IAM ANIMATED™ products coming soon.
+            {website.storeDescription}
           </p>
 
           <button className="rounded-2xl bg-cyan-500 px-10 py-5 text-2xl font-bold text-black transition hover:bg-cyan-400">

@@ -1,0 +1,85 @@
+{
+  "heroDescription": "A creative universe for games, animation, digital products, cinematic stories, and future technology.",
+  "aboutTitle": "ABOUT IAM ANIMATED™",
+  "aboutDescription": "IAM ANIMATED™ is a futuristic creative brand focused on games, animation, storytelling, cinematic worlds, apps, digital products, and next-generation entertainment experiences.",
+  "storeTitle": "FUTURE STORE",
+  "storeDescription": "Digital templates, game assets, wallpapers, creative packs, merchandise, and official IAM ANIMATED™ products coming soon.",
+  "projects": [
+    {
+      "slug": "iam-store-play",
+      "title": "THE IAM STORE PLAY",
+      "category": "APP MARKETPLACE",
+      "description": "The marketplace for discovering and publishing IAM ANIMATED apps, games, and digital experiences.",
+      "media": [],
+      "downloadUrl": "",
+      "playUrl": ""
+    },
+    {
+      "slug": "dimension-walker",
+      "title": "THE DIMENSION WALKER",
+      "category": "2D GAME",
+      "description": "A 2D action-platformer about walking through dangerous worlds, battling enemies, and unlocking new abilities.",
+      "media": [
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/11b4decd-108e-415d-8981-a5932b7d6aaf.png",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/1c0dea5c-8777-4213-841b-0dfbd0e8d283.png",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/267af644-badb-4497-9a65-bb4db96a3b33.png",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/2d24c9bf-bc48-42d5-9800-8a435bb2ad0f.png",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/428e9bb7-12f3-4ad5-a9ce-ad7807bb221a.png",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/55270d12-219f-4638-97b0-fa2828a82ef8.png",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/c8e344e0-1858-4add-a488-2b9c5f20c173.png",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/c97cdaba-68f9-4f4e-8ed7-77f5e86599d1.png",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/cbea748f-79f9-4c02-bfdd-acb516c74617.png",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/d1931f43-9594-4bfd-9fbf-e9f6d2e11798.png",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/ed6c475b-cea9-4b56-8063-be9492dcc5a5.png",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/f6c10557-4866-4e35-ad76-5d5f204f9b76.png"
+      ],
+      "downloadUrl": "",
+      "playUrl": ""
+    },
+    {
+      "slug": "forgotten-flame",
+      "title": "THE FORGOTTEN FLAME",
+      "category": "ANIMATION FILM",
+      "description": "An animated film built around mystery, memory, power, and the rise of a forgotten guardian.",
+      "media": [],
+      "downloadUrl": "",
+      "playUrl": ""
+    },
+    {
+      "slug": "zombie-outbreak",
+      "title": "THE ZOMBIE OUTBREAK",
+      "category": "2D GAME",
+      "description": "A 2D survival game where players fight through an outbreak and survive waves of the undead.",
+      "media": [],
+      "downloadUrl": "",
+      "playUrl": ""
+    },
+    {
+      "slug": "dimension-walker-va",
+      "title": "THE DIMENSION WALKER VA",
+      "category": "3D GAME",
+      "description": "The 3D evolution of Dimension Walker, expanding its worlds, action, and dimensional exploration.",
+      "media": [],
+      "downloadUrl": "",
+      "playUrl": ""
+    },
+    {
+      "slug": "zombie-outbreak-va",
+      "title": "THE ZOMBIE OUTBREAK VA",
+      "category": "3D GAME",
+      "description": "A 3D version of Zombie Outbreak with immersive environments, survival action, and a larger outbreak experience.",
+      "media": [],
+      "downloadUrl": "",
+      "playUrl": ""
+    },
+    {
+      "slug": "developer-console",
+      "title": "DEVELOPER CONSOLE",
+      "category": "PUBLISHING APP",
+      "description": "The publishing app for managing projects, uploading releases, and preparing IAM ANIMATED apps and games for the store.",
+      "media": [],
+      "downloadUrl": "",
+      "playUrl": ""
+    }
+  ]
+}

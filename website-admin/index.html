@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IAM Website Admin</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #020617; color: #e2e8f0; }
+    body { margin: 0; } main { max-width: 1000px; margin: auto; padding: 2rem 1rem 5rem; }
+    h1, h2, h3 { color: white; } h1 { font-size: 2rem; } p { line-height: 1.5; }
+    .panel, details { background: #0f172a; border: 1px solid #164e63; border-radius: 1rem; padding: 1.25rem; margin: 1rem 0; }
+    summary { cursor: pointer; color: #67e8f9; font-weight: bold; font-size: 1.1rem; }
+    label { display: block; margin: 1rem 0; font-weight: 600; }
+    input, textarea { box-sizing: border-box; display: block; width: 100%; margin-top: .4rem; border: 1px solid #475569; background: #020617; color: white; border-radius: .5rem; padding: .7rem; font: inherit; }
+    textarea { min-height: 5rem; resize: vertical; }
+    button { border: 0; border-radius: .6rem; padding: .75rem 1.1rem; background: #22d3ee; color: #082f49; font-weight: 700; cursor: pointer; font-size: 1rem; }
+    button.secondary { background: #334155; color: white; } button:disabled { opacity: .5; cursor: wait; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+    .note { color: #94a3b8; font-size: .9rem; }
+    .media-list { list-style: none; padding: 0; }
+    .media-list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid #334155; overflow-wrap: anywhere; }
+    .media-list button { flex-shrink: 0; font-size: .85rem; padding: .5rem .75rem; }
+    .media-list li { flex-wrap: wrap; }
+    .media-preview { width: 96px; height: 54px; object-fit: cover; border-radius: .4rem; }
+    .upload-status { min-height: 1.5rem; }
+    #message { padding: .8rem 0; min-height: 1.5rem; white-space: pre-wrap; }
+    #message.error { color: #fda4af; } #message.success { color: #86efac; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>IAM Website Admin</h1>
+  <p>Private publishing on this PC. This editor is separate from the IAM Store.</p>
+  <p id="message" role="status" aria-live="polite"></p>
+  <form id="login" class="panel">
+    <h2>Sign in</h2>
+    <p>Use your <strong>website</strong> Supabase admin account, not the store account.</p>
+    <label>Email <input name="email" type="email" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit">Sign in</button>
+  </form>
+  <section id="editor" hidden>
+    <div class="panel">
+      <h2>Publishing</h2>
+      <p>Uploads are public and are for free content only. Save a draft on this PC, or publish a content-only Git commit to the main branch.</p>
+      <p class="note">The editor and website changes must be reviewed and deployed once before publishing works. A push starts a hosting deployment; it may take a few minutes. Payments and paid-game access are not available.</p>
+      <button id="logout" type="button" class="secondary">Sign out</button>
+    </div>
+    <form id="content-form">
+      <h2>Project cards and media</h2>
+      <p class="note">Upload images from this PC, then use Add video next to each cover to choose its video. Media appears on the project page. Browser games need a separately hosted Godot web build.</p>
+      <div id="project-fields"></div>
+      <div class="actions">
+        <button type="submit" name="action" value="publish">Publish website</button>
+        <button type="submit" name="action" value="save" class="secondary">Save draft on PC</button>
+      </div>
+    </form>
+  </section>
+</main>
+<script src="/ui.js" defer></script>
+</body>
+</html>

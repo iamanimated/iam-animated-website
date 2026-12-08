@@ -3,27 +3,17 @@
 import React from "react";
 
 export default function MovingStars() {
-    const [mounted, setMounted] = React.useState(false);
-
-    React.useEffect(() => {
-        setMounted(true);
-    }, []);
-
     const stars = React.useMemo(() => {
-        if (!mounted) return [];
-
         return Array.from({ length: 70 }, (_, index) => ({
             id: index,
-            left: Math.random() * 100,
-            top: Math.random() * 100,
-            delay: Math.random() * 8,
-            duration: 10 + Math.random() * 10,
-            size: 1 + Math.random() * 3,
-            opacity: 0.35 + Math.random() * 0.65,
+            left: (index * 37) % 100,
+            top: (index * 61) % 100,
+            delay: (index * 17) % 8,
+            duration: 10 + ((index * 29) % 10),
+            size: 1 + ((index * 13) % 3),
+            opacity: 0.35 + (((index * 23) % 65) / 100),
         }));
-    }, [mounted]);
-
-    if (!mounted) return null;
+    }, []);
 
     return (
         <div className="stars-background pointer-events-none fixed inset-0 z-0 overflow-hidden">

@@ -10,7 +10,7 @@ import {
     Coins,
     Crown,
     Rocket,
-    Youtube,
+    Play,
     ArrowLeft,
 } from "lucide-react";
 
@@ -134,7 +134,7 @@ export default function DimensionWalkerPage() {
                             rel="noopener noreferrer"
                             className="rounded-2xl bg-red-500 px-8 py-5 text-xl font-bold text-white hover:bg-red-400"
                         >
-                            <Youtube className="mr-2 inline h-5 w-5" />
+                            <Play className="mr-2 inline h-5 w-5" />
                             Watch Gameplay
                         </a>
 
