@@ -11,6 +11,7 @@
       "category": "APP MARKETPLACE",
       "description": "The marketplace for discovering and publishing IAM ANIMATED apps, games, and digital experiences.",
       "media": [],
+      "mediaVideos": {},
       "downloadUrl": "",
       "playUrl": ""
     },
@@ -33,6 +34,20 @@
         "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/f6c10557-4866-4e35-ad76-5d5f204f9b76.png",
         "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/11b4decd-108e-415d-8981-a5932b7d6aaf.png"
       ],
+      "mediaVideos": {
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/c97cdaba-68f9-4f4e-8ed7-77f5e86599d1.png": "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/ee71dcdf-979f-42dc-aeb4-1d8e0e954939.mp4",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/ed6c475b-cea9-4b56-8063-be9492dcc5a5.png": "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/0d1ff07f-86fa-45d5-bc44-1ed29a7bc39f.mp4",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/11b4decd-108e-415d-8981-a5932b7d6aaf.png": "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/7b13d397-a079-4a69-86e8-987c4c3bd675.mp4",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/f6c10557-4866-4e35-ad76-5d5f204f9b76.png": "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/c630f011-e16e-44b7-80fe-154b9bef7a6f.mp4",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/cbea748f-79f9-4c02-bfdd-acb516c74617.png": "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/94f2e8f8-ca77-4d04-bf19-7aa17b6063d0.mp4",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/d1931f43-9594-4bfd-9fbf-e9f6d2e11798.png": "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/53333bdf-c817-4bb9-97b1-e821c94b1a30.mp4",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/267af644-badb-4497-9a65-bb4db96a3b33.png": "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/47ce5885-4fa9-4cdb-b23c-710c6fcd724e.mp4",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/2d24c9bf-bc48-42d5-9800-8a435bb2ad0f.png": "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/685e50f7-4b01-4a81-a5ee-1a2b2ffc7264.mp4",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/1c0dea5c-8777-4213-841b-0dfbd0e8d283.png": "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/316399fa-d1b1-4c70-bd02-d6a49f82e551.mp4",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/428e9bb7-12f3-4ad5-a9ce-ad7807bb221a.png": "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/1746c9d7-e554-42a0-aa7b-4186529cf28a.mp4",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/55270d12-219f-4638-97b0-fa2828a82ef8.png": "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/71ddad1a-d86b-4e18-ade9-f0623260147a.mp4",
+        "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/c8e344e0-1858-4add-a488-2b9c5f20c173.png": "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/c54e58b8-6b4b-411a-a42f-c4f1ee45084d.mp4"
+      },
       "downloadUrl": "",
       "playUrl": ""
     },
@@ -42,6 +57,7 @@
       "category": "ANIMATION FILM",
       "description": "An animated film built around mystery, memory, power, and the rise of a forgotten guardian.",
       "media": [],
+      "mediaVideos": {},
       "downloadUrl": "",
       "playUrl": ""
     },
@@ -51,6 +67,7 @@
       "category": "2D GAME",
       "description": "A 2D survival game where players fight through an outbreak and survive waves of the undead.",
       "media": [],
+      "mediaVideos": {},
       "downloadUrl": "",
       "playUrl": ""
     },
@@ -60,6 +77,7 @@
       "category": "3D GAME",
       "description": "The 3D evolution of Dimension Walker, expanding its worlds, action, and dimensional exploration.",
       "media": [],
+      "mediaVideos": {},
       "downloadUrl": "",
       "playUrl": ""
     },
@@ -69,6 +87,7 @@
       "category": "3D GAME",
       "description": "A 3D version of Zombie Outbreak with immersive environments, survival action, and a larger outbreak experience.",
       "media": [],
+      "mediaVideos": {},
       "downloadUrl": "",
       "playUrl": ""
     },
@@ -78,6 +97,7 @@
       "category": "PUBLISHING APP",
       "description": "The publishing app for managing projects, uploading releases, and preparing IAM ANIMATED apps and games for the store.",
       "media": [],
+      "mediaVideos": {},
       "downloadUrl": "",
       "playUrl": ""
     }
