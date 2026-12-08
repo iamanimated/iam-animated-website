@@ -1,3 +1,14 @@
 import website from "@/content/website.json";
 
-export const projects: (typeof website.projects[number] & { mediaVideos?: Record<string, string> })[] = website.projects;
+type Project = {
+    slug: string;
+    title: string;
+    category: string;
+    description: string;
+    media: string[];
+    mediaVideos?: Record<string, string | undefined>;
+    downloadUrl: string;
+    playUrl: string;
+};
+
+export const projects: Project[] = website.projects;
