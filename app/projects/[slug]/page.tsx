@@ -4,8 +4,10 @@ import { ArrowLeft, Image as ImageIcon } from "lucide-react";
 
 import MovingStars from "@/app/MovingStars";
 import { BrowserGame } from "@/components/BrowserGame";
+import { BuyGame } from "@/components/BuyGame";
 import { MediaCover } from "@/components/MediaCover";
 import { projects } from "@/lib/projects";
+import { getProductForProject } from "@/lib/store/products";
 
 export function generateStaticParams() {
     return projects.map((project) => ({ slug: project.slug }));
@@ -18,6 +20,7 @@ export default async function ProjectPage({
 }) {
     const { slug } = await params;
     const project = projects.find((item) => item.slug === slug);
+    const product = project ? getProductForProject(project.slug) : undefined;
 
     if (!project) {
         return (
@@ -77,6 +80,9 @@ export default async function ProjectPage({
                     </div>
                 )}
                 {project.playUrl && <BrowserGame url={project.playUrl} title={project.title} />}
+                {product && (
+                    <BuyGame productId={product.id} price={product.amount} testMode={process.env.PAYFAST_MODE !== "live"} />
+                )}
 
                 <div className="mt-16">
                     <div className="mb-8 flex items-center gap-3">
