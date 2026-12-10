@@ -13,6 +13,15 @@ export function downloadsConfigured() {
     );
 }
 
+/** Accepts either the plain Cloudflare Account ID or the full "https://<id>.r2.cloudflarestorage.com" endpoint. */
+function r2AccountId() {
+    return (process.env.R2_ACCOUNT_ID ?? "")
+        .trim()
+        .replace(/^https?:\/\//i, "")
+        .replace(/\.r2\.cloudflarestorage\.com.*$/i, "")
+        .replace(/\/.*$/, "");
+}
+
 export async function createDownloadUrl(fileKey: string, expiresInSeconds = 60 * 60) {
     if (!downloadsConfigured()) return null;
 
@@ -24,7 +33,7 @@ export async function createDownloadUrl(fileKey: string, expiresInSeconds = 60 *
     });
 
     const key = fileKey.split("/").map(encodeURIComponent).join("/");
-    const url = new URL(`https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com/${process.env.R2_BUCKET}/${key}`);
+    const url = new URL(`https://${r2AccountId()}.r2.cloudflarestorage.com/${process.env.R2_BUCKET}/${key}`);
     url.searchParams.set("X-Amz-Expires", String(expiresInSeconds));
 
     const signed = await r2.sign(new Request(url, { method: "GET" }), { aws: { signQuery: true } });
