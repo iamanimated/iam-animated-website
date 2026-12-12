@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export function BrowserGame({ url, title }: { url: string; title: string }) {
+export function BrowserGame({ url, title, allowPurchaseLinks = false }: { url: string; title: string; allowPurchaseLinks?: boolean }) {
     const [playing, setPlaying] = useState(false);
     const [error, setError] = useState("");
 
@@ -35,7 +35,7 @@ export function BrowserGame({ url, title }: { url: string; title: string }) {
                 <iframe
                     title={`${title} browser game`}
                     src={url}
-                    sandbox="allow-scripts allow-same-origin allow-pointer-lock"
+                    sandbox={`allow-scripts allow-same-origin allow-pointer-lock${allowPurchaseLinks ? " allow-popups allow-popups-to-escape-sandbox" : ""}`}
                     allow="fullscreen"
                     allowFullScreen
                     className="mt-6 aspect-video w-full rounded-xl border border-cyan-500/30 bg-black"

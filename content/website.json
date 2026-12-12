@@ -49,7 +49,7 @@
         "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/c8e344e0-1858-4add-a488-2b9c5f20c173.png": "https://cmmspcunzplnicckhjjw.supabase.co/storage/v1/object/public/website-media/c54e58b8-6b4b-411a-a42f-c4f1ee45084d.mp4"
       },
       "downloadUrl": "",
-      "playUrl": ""
+      "playUrl": "https://dimension-walker-demo.vercel.app"
     },
     {
       "slug": "forgotten-flame",

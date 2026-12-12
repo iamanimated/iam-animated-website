@@ -18,9 +18,17 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Private website editor
 
+The Dimension Walker project page embeds its free stages 1-3 demo from
+`https://dimension-walker-demo.vercel.app`. This is a separate, single-threaded
+Godot Web export, not the Windows executable or paid full-game build. Its
+completion-screen purchase button can open the website in a new tab; popup
+permissions are enabled only for this project's official demo URL. To replace
+the demo, deploy the complete matching Web export to the `dimension-walker-demo`
+Vercel project. Keep the paid game in private storage.
+
 Run `npm run website-admin` and open [http://127.0.0.1:4179](http://127.0.0.1:4179) on this PC. Sign in with the admin account from the separate **IAM ANIMATED Website** Supabase project. The tool listens only on loopback; protect your Windows account and do not share your browser session.
 
-The editor changes project cards and their media, not the homepage panels. In a project card, use **Upload images and videos from PC** to select files, then use **Add video** next to a cover image to upload its video. Visitors can click that cover to play its video. Remove items with the adjacent **Remove** button. Uploads use the website project's public `website-media` bucket (50 MB per file). Save or publish after uploading. Public files can be accessed by anyone with their links, even after removal from a card. Do not upload paid games or confidential files there. A Godot web build needs separate HTTPS web hosting; enter its address in the project editor to offer an embedded player and a separate link. The game host must support embedding and the export's browser requirements. Payments and purchase access are not implemented.
+The editor changes project cards and their media, not the homepage panels. In a project card, use **Upload images and videos from PC** to select files, then use **Add video** next to a cover image to upload its video. Visitors can click that cover to play its video. Remove items with the adjacent **Remove** button. Uploads use the website project's public `website-media` bucket (50 MB per file). Save or publish after uploading. Public files can be accessed by anyone with their links, even after removal from a card. Do not upload paid games or confidential files there. A Godot web build needs separate HTTPS web hosting; enter its address in the project editor to offer an embedded player and a separate link. The game host must support embedding and the export's browser requirements.
 
 **Save draft** only updates `content/website.json` on this PC. **Publish website** saves the draft first, then creates a commit containing only that file and pushes it to `origin/main`, after checking that local and remote `main` match and that the file has no staged changes. The hosting provider must then build and deploy the commit. If publishing fails, the draft remains saved locally; if the push fails after a commit, review Git before retrying.
 

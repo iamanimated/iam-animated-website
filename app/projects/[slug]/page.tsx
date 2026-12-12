@@ -79,7 +79,13 @@ export default async function ProjectPage({
                         </a>
                     </div>
                 )}
-                {project.playUrl && <BrowserGame url={project.playUrl} title={project.title} />}
+                {project.playUrl && (
+                    <BrowserGame
+                        url={project.playUrl}
+                        title={project.title}
+                        allowPurchaseLinks={project.slug === "dimension-walker" && project.playUrl === "https://dimension-walker-demo.vercel.app"}
+                    />
+                )}
                 {product && (
                     <BuyGame productId={product.id} price={product.amount} testMode={process.env.PAYFAST_MODE !== "live"} />
                 )}
