@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 
 import { getOrder, tokenMatches } from "@/lib/store/orders";
-import { getProduct } from "@/lib/store/products";
+import { availablePlatforms, getProduct } from "@/lib/store/products";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,12 +16,14 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
             return Response.json({ error: "Order not found." }, { status: 404 });
         }
 
+        const product = getProduct(order.product_id);
         return Response.json({
             status: order.status,
             mode: order.mode,
-            product: getProduct(order.product_id)?.name ?? order.product_id,
+            product: product?.name ?? order.product_id,
             amount: order.amount,
             licenceKey: order.status === "paid" ? order.licence_key : null,
+            platforms: order.status === "paid" && product ? availablePlatforms(product) : [],
         });
     } catch (error) {
         console.error("[orders]", error);

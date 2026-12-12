@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { CheckCircle2, Download, Loader2 } from "lucide-react";
+
+import { detectDesktopPlatform, platformLabels, type DesktopPlatform } from "@/lib/store/platforms";
 
 type OrderInfo = {
     status: "pending" | "paid" | "cancelled" | "failed";
@@ -9,11 +11,17 @@ type OrderInfo = {
     product: string;
     amount: string;
     licenceKey: string | null;
+    platforms: DesktopPlatform[];
 };
+
+const subscribe = () => () => {};
+const browserPlatform = () => detectDesktopPlatform(navigator.userAgent);
+const serverPlatform = () => null;
 
 export function OrderStatus({ orderId, token }: { orderId: string; token: string }) {
     const [order, setOrder] = useState<OrderInfo | null>(null);
     const [error, setError] = useState(orderId && token ? "" : "This link is missing order details.");
+    const recommended = useSyncExternalStore(subscribe, browserPlatform, serverPlatform);
 
     useEffect(() => {
         let stopped = false;
@@ -55,7 +63,7 @@ export function OrderStatus({ orderId, token }: { orderId: string; token: string
         return <p className="text-slate-300">This payment was not completed, so you have not been charged.</p>;
     }
 
-    const downloadHref = `/api/download?order=${orderId}&token=${encodeURIComponent(token)}`;
+    const downloadHref = `/api/download?order=${encodeURIComponent(orderId)}&token=${encodeURIComponent(token)}`;
 
     return (
         <div className="space-y-6">
@@ -75,10 +83,19 @@ export function OrderStatus({ orderId, token }: { orderId: string; token: string
                 <p className="text-sm text-slate-400">Your licence key</p>
                 <p className="mt-1 font-mono text-2xl font-black tracking-wider text-cyan-300">{order.licenceKey}</p>
             </div>
-            <a href={downloadHref} className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 font-bold text-black hover:bg-cyan-400">
-                <Download className="h-5 w-5" />
-                Download the full game
-            </a>
+            <div className="space-y-3">
+                <p className="font-bold">Choose your desktop download</p>
+                <div className="flex flex-wrap gap-3">
+                    {order.platforms.map((platform) => (
+                        <a key={platform} href={`${downloadHref}&platform=${platform}`} className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 font-bold text-black hover:bg-cyan-400">
+                            <Download className="h-5 w-5" />
+                            {platformLabels[platform]}{recommended === platform ? " (suggested)" : ""}
+                        </a>
+                    ))}
+                </div>
+                {order.platforms.length === 0 && <p className="text-amber-300">Downloads are not available yet. Please try again later.</p>}
+                <p className="text-sm text-slate-400">Choose the version for the computer you will play on. The suggestion may not always be correct.</p>
+            </div>
             <p className="text-sm text-slate-500">Bookmark this page. It is your personal download page for future updates.</p>
         </div>
     );

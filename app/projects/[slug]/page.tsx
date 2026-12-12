@@ -7,7 +7,7 @@ import { BrowserGame } from "@/components/BrowserGame";
 import { BuyGame } from "@/components/BuyGame";
 import { MediaCover } from "@/components/MediaCover";
 import { projects } from "@/lib/projects";
-import { getProductForProject } from "@/lib/store/products";
+import { availablePlatforms, getProductForProject } from "@/lib/store/products";
 
 export function generateStaticParams() {
     return projects.map((project) => ({ slug: project.slug }));
@@ -87,7 +87,7 @@ export default async function ProjectPage({
                     />
                 )}
                 {product && (
-                    <BuyGame productId={product.id} price={product.amount} testMode={process.env.PAYFAST_MODE !== "live"} />
+                    <BuyGame productId={product.id} price={product.amount} testMode={process.env.PAYFAST_MODE !== "live"} platforms={availablePlatforms(product)} />
                 )}
 
                 <div className="mt-16">

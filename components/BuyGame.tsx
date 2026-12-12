@@ -3,13 +3,16 @@
 import { useState, type FormEvent } from "react";
 import { Lock, ShoppingCart } from "lucide-react";
 
+import { platformLabels, type DesktopPlatform } from "@/lib/store/platforms";
+
 type Props = {
     productId: string;
     price: string;
     testMode: boolean;
+    platforms: DesktopPlatform[];
 };
 
-export function BuyGame({ productId, price, testMode }: Props) {
+export function BuyGame({ productId, price, testMode, platforms }: Props) {
     const [email, setEmail] = useState("");
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
@@ -59,6 +62,9 @@ export function BuyGame({ productId, price, testMode }: Props) {
             </div>
             <p className="mb-6 text-slate-300">
                 Levels 1–3 are free. Get every level for <span className="font-black text-white">R{Number(price).toFixed(0)}</span>, once-off.
+            </p>
+            <p className="mb-6 text-sm text-slate-300">
+                Available desktop downloads: {platforms.length ? platforms.map((platform) => platformLabels[platform]).join(", ") : "not available yet"}.
             </p>
 
             <form onSubmit={submit} className="flex flex-col gap-3 sm:flex-row">

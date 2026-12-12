@@ -26,6 +26,13 @@ permissions are enabled only for this project's official demo URL. To replace
 the demo, deploy the complete matching Web export to the `dimension-walker-demo`
 Vercel project. Keep the paid game in private storage.
 
+Paid buyers can choose among configured desktop downloads on their order page.
+The existing `DIMENSION_WALKER_FILE_KEY` remains the Windows build. Add
+`DIMENSION_WALKER_MACOS_FILE_KEY` and `DIMENSION_WALKER_LINUX_FILE_KEY` only
+after uploading and testing those builds in the private R2 bucket; these values
+are object keys, not public URLs. Each purchase grants access to every
+configured version. Browser detection is only a suggestion.
+
 Run `npm run website-admin` and open [http://127.0.0.1:4179](http://127.0.0.1:4179) on this PC. Sign in with the admin account from the separate **IAM ANIMATED Website** Supabase project. The tool listens only on loopback; protect your Windows account and do not share your browser session.
 
 The editor changes project cards and their media, not the homepage panels. In a project card, use **Upload images and videos from PC** to select files, then use **Add video** next to a cover image to upload its video. Visitors can click that cover to play its video. Remove items with the adjacent **Remove** button. Uploads use the website project's public `website-media` bucket (50 MB per file). Save or publish after uploading. Public files can be accessed by anyone with their links, even after removal from a card. Do not upload paid games or confidential files there. A Godot web build needs separate HTTPS web hosting; enter its address in the project editor to offer an embedded player and a separate link. The game host must support embedding and the export's browser requirements.
