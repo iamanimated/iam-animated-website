@@ -16,6 +16,7 @@ export function BuyGame({ productId, price, testMode, platforms }: Props) {
     const [email, setEmail] = useState("");
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
+    const comingSoon = (["macos", "linux"] as const).filter((platform) => !platforms.includes(platform));
 
     async function submit(event: FormEvent) {
         event.preventDefault();
@@ -63,9 +64,12 @@ export function BuyGame({ productId, price, testMode, platforms }: Props) {
             <p className="mb-6 text-slate-300">
                 Levels 1–3 are free. Get every level for <span className="font-black text-white">R{Number(price).toFixed(0)}</span>, once-off.
             </p>
-            <p className="mb-6 text-sm text-slate-300">
-                Available desktop downloads: {platforms.length ? platforms.map((platform) => platformLabels[platform]).join(", ") : "not available yet"}.
-            </p>
+            <div className="mb-6 rounded-xl border border-amber-400/50 bg-amber-400/10 p-4 text-amber-100">
+                <p className="font-bold">
+                    Available now: {platforms.length ? platforms.map((platform) => platformLabels[platform]).join(", ") : "no desktop downloads yet"}{platforms.length === 1 && platforms[0] === "windows" ? " only" : ""}.
+                </p>
+                {comingSoon.length > 0 && <p className="mt-1">Coming soon: {comingSoon.map((platform) => platformLabels[platform]).join(" and ")}.</p>}
+            </div>
 
             <form onSubmit={submit} className="flex flex-col gap-3 sm:flex-row">
                 <label htmlFor="buyer-email" className="sr-only">
