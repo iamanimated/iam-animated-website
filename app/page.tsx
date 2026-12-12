@@ -117,6 +117,16 @@ export default function IAMAnimatedWebsite() {
             >
               Contact IAM ANIMATED™ ✉️
             </a>
+
+            <a
+              href="https://wa.me/27766530553"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-2xl bg-green-500 px-10 py-5 text-xl font-bold text-black transition hover:scale-105 hover:bg-green-400"
+            >
+              WhatsApp IAM ANIMATED™
+            </a>
+
           </div>
         </div>
       </section>
@@ -237,6 +247,15 @@ export default function IAMAnimatedWebsite() {
               className="rounded-2xl border border-cyan-500/30 px-8 py-5 text-xl transition hover:bg-cyan-500 hover:text-black"
             >
               Email: kinglordian1@gmail.com
+            </a>
+
+            <a
+              href="https://wa.me/27766530553"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-2xl bg-green-500 px-8 py-5 text-xl font-bold text-black transition hover:bg-green-400"
+            >
+              WhatsApp: +27 76 653 0553
             </a>
           </div>
         </div>
