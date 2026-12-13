@@ -169,7 +169,7 @@ export default function IAMAnimatedWebsite() {
             {showcaseCards.map((project) => {
               const Icon = project.Icon;
               return (
-                <div key={project.slug} className={`rounded-3xl border border-cyan-500/20 bg-gradient-to-b from-cyan-500/10 to-blue-900/10 p-8 ${project.slug === "developer-console" ? "md:col-span-2 lg:col-span-3" : ""}`}>
+                <div key={project.slug} className="rounded-3xl border border-cyan-500/20 bg-gradient-to-b from-cyan-500/10 to-blue-900/10 p-8">
                   <Icon className="mb-6 h-12 w-12 text-cyan-400" />
                   <p className="mb-3 text-sm font-bold tracking-[0.25em] text-cyan-300">{project.category}</p>
                   <h3 className="mb-4 text-3xl font-black">{project.title}</h3>
