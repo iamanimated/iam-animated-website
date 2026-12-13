@@ -49,6 +49,8 @@ Before the first publish, review and deploy the website/editor code and content 
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+The homepage project showcase groups 2D games and 3D games into separate collection cards with numbered project links, without descriptions. Full descriptions remain in the gallery and individual project pages.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More

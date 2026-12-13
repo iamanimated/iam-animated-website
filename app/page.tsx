@@ -8,7 +8,6 @@ import {
   Film,
   Gamepad2,
   Server,
-  Skull,
   Star,
   Store,
 } from "lucide-react";
@@ -17,7 +16,29 @@ import MovingStars from "./MovingStars";
 import { projects } from "@/lib/projects";
 import website from "@/content/website.json";
 
-const projectIcons = [Store, Gamepad2, Film, Skull, Box, Box, Server];
+const projectIcons: Record<string, typeof Box> = {
+  "iam-store-play": Store,
+  "forgotten-flame": Film,
+  "developer-console": Server,
+};
+
+const showcaseCards = projects.flatMap((project, index) => {
+  const isGame = project.category === "2D GAME" || project.category === "3D GAME";
+
+  if (isGame && projects.findIndex((item) => item.category === project.category) !== index) {
+    return [];
+  }
+
+  return [{
+    ...project,
+    title: isGame ? project.category.replace("GAME", "GAMES") : project.title,
+    category: isGame ? "GAME COLLECTION" : project.category,
+    games: isGame ? projects.filter((item) => item.category === project.category) : [],
+    Icon: isGame
+      ? (project.category === "2D GAME" ? Gamepad2 : Box)
+      : (projectIcons[project.slug] ?? Box),
+  }];
+});
 
 export default function IAMAnimatedWebsite() {
   return (
@@ -145,14 +166,27 @@ export default function IAMAnimatedWebsite() {
           </div>
 
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project, index) => {
-              const Icon = projectIcons[index] ?? Box;
+            {showcaseCards.map((project) => {
+              const Icon = project.Icon;
               return (
                 <div key={project.slug} className={`rounded-3xl border border-cyan-500/20 bg-gradient-to-b from-cyan-500/10 to-blue-900/10 p-8 ${project.slug === "developer-console" ? "md:col-span-2 lg:col-span-3" : ""}`}>
                   <Icon className="mb-6 h-12 w-12 text-cyan-400" />
                   <p className="mb-3 text-sm font-bold tracking-[0.25em] text-cyan-300">{project.category}</p>
                   <h3 className="mb-4 text-3xl font-black">{project.title}</h3>
-                  <p className="text-slate-300">{project.description}</p>
+                  {project.games.length > 0 && (
+                    <ol className="list-decimal space-y-4 pl-6 text-slate-300">
+                      {project.games.map((game) => (
+                        <li key={game.slug} className="pl-1">
+                          <Link
+                            href={`/projects/${game.slug}`}
+                            className="font-bold transition hover:text-cyan-300 focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
+                          >
+                            {game.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
                 </div>
               );
             })}
