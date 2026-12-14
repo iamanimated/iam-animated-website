@@ -12,6 +12,12 @@ export type Product = {
     fileKeys: Partial<Record<DesktopPlatform, string>>;
 };
 
+/** Removes stray whitespace or invisible characters (e.g. a pasted BOM) from an env value. */
+function cleanKey(value: string | undefined) {
+    const cleaned = value?.replace(/^[\uFEFF\u200B\s]+|[\uFEFF\u200B\s]+$/g, "");
+    return cleaned || undefined;
+}
+
 export const products: Product[] = [
     {
         id: "dimension-walker-full",
@@ -20,9 +26,9 @@ export const products: Product[] = [
         description: "Full game unlock (all levels). Levels 1-3 stay free.",
         amount: "38.00",
         fileKeys: {
-            windows: process.env.DIMENSION_WALKER_FILE_KEY || "dimension-walker/TheDimensionWalker-Full.zip",
-            macos: process.env.DIMENSION_WALKER_MACOS_FILE_KEY,
-            linux: process.env.DIMENSION_WALKER_LINUX_FILE_KEY,
+            windows: cleanKey(process.env.DIMENSION_WALKER_FILE_KEY) || "dimension-walker/TheDimensionWalker-Full.zip",
+            macos: cleanKey(process.env.DIMENSION_WALKER_MACOS_FILE_KEY),
+            linux: cleanKey(process.env.DIMENSION_WALKER_LINUX_FILE_KEY),
         },
     },
 ];
