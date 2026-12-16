@@ -6,7 +6,7 @@ export type Product = {
     projectSlug: string;
     name: string;
     description: string;
-    /** Price in South African rand, e.g. "38.00". */
+    /** Price in South African rand, e.g. "69.00". */
     amount: string;
     /** Object keys of available builds inside the private R2 bucket. */
     fileKeys: Partial<Record<DesktopPlatform, string>>;
@@ -24,7 +24,7 @@ export const products: Product[] = [
         projectSlug: "dimension-walker",
         name: "THE DIMENSION WALKER - Full Game",
         description: "Full game unlock (all levels). Levels 1-3 stay free.",
-        amount: "38.00",
+        amount: "69.00",
         fileKeys: {
             windows: cleanKey(process.env.DIMENSION_WALKER_FILE_KEY) || "dimension-walker/TheDimensionWalker-Full.zip",
             macos: cleanKey(process.env.DIMENSION_WALKER_MACOS_FILE_KEY),

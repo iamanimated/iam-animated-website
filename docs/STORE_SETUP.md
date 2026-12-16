@@ -1,9 +1,9 @@
 # IAM ANIMATED Store – Payfast checkout (test mode first)
 
-Sells **THE DIMENSION WALKER – Full Game** for **R38**. Levels 1–3 stay free.
+Sells **THE DIMENSION WALKER – Full Game** for **R69**. Levels 1–3 stay free.
 
 ## How it works
-1. Buyer enters an email on `/projects/dimension-walker` and taps **Buy full game – R38**.
+1. Buyer enters an email on `/projects/dimension-walker` and taps **Buy full game – R69**.
 2. `/api/checkout` creates a `pending` order in Supabase and sends the buyer to Payfast with a signed form.
 3. Payfast posts an ITN to `/api/payfast/notify`. The server checks the signature, Payfast IP, amount, and asks Payfast to confirm (`VALID`). Only then is the order marked `paid` and a licence key (`DW-XXXX-XXXX-XXXX`) is created.
 4. Buyer returns to `/store/thank-you`, sees the licence key and a **Download** button.
