@@ -51,6 +51,35 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 The homepage project showcase groups 2D games and 3D games into separate collection cards with numbered project links, without descriptions. Full descriptions remain in the gallery and individual project pages.
 
+## Private audience dashboard
+
+The local website admin includes all-time visitors, demo launchers, video viewers,
+confirmed live game buyers, a 30-day UTC daily breakdown, and audience per video.
+Visitors are estimated using a random browser ID, only after opting in through
+the website's audience-statistics banner. Privacy settings at the bottom of the
+site allow withdrawal. Events contain no email, name, IP address or page query
+strings. Audience data starts when enabled; previous traffic cannot be recovered.
+Different browsers/devices count separately. Demo launch requests are not proof
+of gameplay; direct visits to the separate demo host are not included. Videos
+count only after the media element starts playback. Repeat plays by the same
+browser/video/day are deduplicated.
+
+Run `supabase/migrations/20261216_website_analytics.sql` in the same Supabase
+project as `store_orders`. Then register the existing local website admin using
+`insert into public.website_analytics_admins (user_id) values ('ADMIN_USER_UUID') on conflict do nothing;`,
+substituting `adminUserId` from the ignored local admin configuration. Do not put
+passwords or service-role keys in that configuration or browser code. The site's
+existing server-only store Supabase credentials write analytics; the signed-in
+local admin reads only aggregate totals through `website_dashboard()`. Other
+accounts cannot call this function and no client can read raw events/orders.
+Buyer counts use distinct normalized purchase emails on `paid`, `live` Dimension
+Walker orders (including older confirmed orders). Repeat purchases count once
+per email; the total number of paid orders is shown separately.
+
+Restart `npm run website-admin` after updating its files. Dashboard failures show
+an explicit error instead of misleading zeroes. Refresh statistics to fetch new
+totals. The dashboard neither changes payment confirmation nor grants downloads.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More

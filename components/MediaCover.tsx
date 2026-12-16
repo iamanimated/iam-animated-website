@@ -2,14 +2,13 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { TrackedVideo } from "@/components/TrackedVideo";
 
 export function MediaCover({ cover, video, title }: { cover: string; video: string; title: string }) {
     const [playing, setPlaying] = useState(false);
 
     return playing ? (
-        <video src={video} controls autoPlay playsInline preload="metadata" className="h-full w-full object-contain">
-            Your browser does not support video playback.
-        </video>
+        <TrackedVideo src={video} autoPlay />
     ) : (
         <button type="button" onClick={() => setPlaying(true)} aria-label={`Play ${title}`} className="relative h-full w-full">
             <Image src={cover} alt="" fill unoptimized={cover.startsWith("https://")} className="object-cover" />

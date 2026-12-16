@@ -6,6 +6,72 @@ const form = document.getElementById("content-form");
 const message = document.getElementById("message");
 let content;
 let revision;
+const dashboardStatus = document.getElementById("dashboard-status");
+const dashboardData = document.getElementById("dashboard-data");
+const refreshDashboard = document.getElementById("refresh-dashboard");
+
+async function loadDashboard() {
+    refreshDashboard.disabled = true;
+    dashboardData.hidden = true;
+    dashboardStatus.className = "note";
+    dashboardStatus.textContent = "Loading statistics...";
+    try {
+        const data = await request("/api/dashboard");
+        const number = new Intl.NumberFormat();
+        for (const [id, value] of Object.entries({
+            "stat-visitors": data.visitors,
+            "stat-demo": data.demo_players,
+            "stat-buyers": data.buyers,
+            "stat-videos": data.video_viewers,
+        })) {
+            document.getElementById(id).textContent = number.format(value);
+        }
+        const since = data.tracking_since
+            ? `Audience tracking since ${new Date(data.tracking_since).toLocaleString()}.`
+            : "No audience activity recorded yet. Tracking starts after visitors allow statistics.";
+        document.getElementById("dashboard-period").textContent =
+            `${since} ${number.format(data.paid_orders)} confirmed live game order(s) in total.`;
+        const daily = document.getElementById("dashboard-daily");
+        daily.replaceChildren();
+        for (const day of data.daily.slice().reverse()) {
+            const row = document.createElement("tr");
+            for (const value of [day.day, day.visitors, day.demo_players, day.buyers, day.video_viewers]) {
+                const cell = document.createElement("td");
+                cell.textContent = typeof value === "number" ? number.format(value) : value;
+                row.append(cell);
+            }
+            daily.append(row);
+        }
+        const videos = document.getElementById("dashboard-videos");
+        videos.replaceChildren();
+        const labels = new Map();
+        for (const project of content.projects) {
+            project.media.forEach((media, index) => {
+                const video = /\.(mp4|webm|mov)(?:[?#]|$)/i.test(media) ? media : project.mediaVideos?.[media];
+                if (video) labels.set(video, `${project.title} - video ${index + 1}`);
+            });
+        }
+        for (const video of data.videos) {
+            const item = document.createElement("li");
+            item.textContent = `${labels.get(video.subject) || `Video - ${video.subject.split("/").pop()}`}: ${number.format(video.viewers)} viewer(s)`;
+            videos.append(item);
+        }
+        if (!data.videos.length) {
+            const item = document.createElement("li");
+            item.textContent = "No video playback recorded yet.";
+            videos.append(item);
+        }
+        dashboardStatus.textContent = `Updated ${new Date(data.updated_at).toLocaleString()}.`;
+        dashboardData.hidden = false;
+    } catch (error) {
+        dashboardStatus.className = "error";
+        dashboardStatus.textContent = error.message;
+    } finally {
+        refreshDashboard.disabled = false;
+    }
+}
+
+refreshDashboard.addEventListener("click", loadDashboard);
 
 function showMessage(text, isError = false) {
     message.textContent = text;
@@ -227,6 +293,7 @@ async function loadContent() {
     render();
     login.hidden = true;
     editor.hidden = false;
+    await loadDashboard();
 }
 
 login.addEventListener("submit", async (event) => {
@@ -276,6 +343,7 @@ document.getElementById("logout").addEventListener("click", async () => {
     try {
         await request("/api/logout", { method: "POST" });
         editor.hidden = true;
+        dashboardData.hidden = true;
         login.hidden = false;
         showMessage("Signed out.");
     } catch (error) {

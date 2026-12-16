@@ -6,6 +6,7 @@ import MovingStars from "@/app/MovingStars";
 import { BrowserGame } from "@/components/BrowserGame";
 import { BuyGame } from "@/components/BuyGame";
 import { MediaCover } from "@/components/MediaCover";
+import { TrackedVideo } from "@/components/TrackedVideo";
 import { projects } from "@/lib/projects";
 import { availablePlatforms, getProductForProject } from "@/lib/store/products";
 
@@ -81,6 +82,7 @@ export default async function ProjectPage({
                 )}
                 {project.playUrl && (
                     <BrowserGame
+                        projectSlug={project.slug}
                         url={project.playUrl}
                         title={project.title}
                         allowPurchaseLinks={project.slug === "dimension-walker" && project.playUrl === "https://dimension-walker-demo.vercel.app"}
@@ -107,7 +109,7 @@ export default async function ProjectPage({
                                 >
                                     <div className="relative aspect-video">
                                         {/\.(mp4|webm|mov)(?:[?#]|$)/i.test(media) ? (
-                                            <video src={media} controls playsInline preload="metadata" className="h-full w-full object-contain" />
+                                            <TrackedVideo src={media} />
                                         ) : project.mediaVideos?.[media] ? (
                                             <MediaCover cover={media} video={project.mediaVideos[media]} title={slug === "dimension-walker" ? `Stage ${index + 1} gameplay` : `${project.title} video ${index + 1}`} />
                                         ) : (

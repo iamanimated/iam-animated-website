@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { trackAnalytics } from "@/lib/analytics-client";
 
-export function BrowserGame({ url, title, allowPurchaseLinks = false }: { url: string; title: string; allowPurchaseLinks?: boolean }) {
+export function BrowserGame({ url, title, projectSlug, allowPurchaseLinks = false }: { url: string; title: string; projectSlug: string; allowPurchaseLinks?: boolean }) {
     const [playing, setPlaying] = useState(false);
     const [error, setError] = useState("");
 
@@ -15,6 +16,7 @@ export function BrowserGame({ url, title, allowPurchaseLinks = false }: { url: s
             }
             setError("");
             setPlaying(true);
+            void trackAnalytics("demo", projectSlug);
         } catch {
             setError("The game URL is invalid.");
         }
@@ -26,7 +28,7 @@ export function BrowserGame({ url, title, allowPurchaseLinks = false }: { url: s
                 <button type="button" onClick={start} className="rounded-xl bg-cyan-500 px-5 py-3 font-bold text-black">
                     Play free browser game
                 </button>
-                <a href={url} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-cyan-500 px-5 py-3 font-bold text-cyan-300">
+                <a href={url} target="_blank" rel="noopener noreferrer" onClick={() => { void trackAnalytics("demo", projectSlug); }} className="rounded-xl border border-cyan-500 px-5 py-3 font-bold text-cyan-300">
                     Open game separately
                 </a>
             </div>

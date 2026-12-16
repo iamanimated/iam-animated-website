@@ -23,6 +23,12 @@
     .media-list li { flex-wrap: wrap; }
     .media-preview { width: 96px; height: 54px; object-fit: cover; border-radius: .4rem; }
     .upload-status { min-height: 1.5rem; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .stat { border: 1px solid #164e63; border-radius: .75rem; padding: 1rem; }
+    .stat strong { display: block; color: #67e8f9; font-size: 2rem; }
+    .table-scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .6rem; text-align: left; border-bottom: 1px solid #334155; }
+    #dashboard-status { white-space: pre-wrap; } #dashboard-status.error { color: #fda4af; }
     #message { padding: .8rem 0; min-height: 1.5rem; white-space: pre-wrap; }
     #message.error { color: #fda4af; } #message.success { color: #86efac; }
     [hidden] { display: none !important; }
@@ -41,10 +47,37 @@
     <button type="submit">Sign in</button>
   </form>
   <section id="editor" hidden>
+    <section class="panel" aria-labelledby="dashboard-heading">
+      <div class="actions">
+        <h2 id="dashboard-heading">Audience dashboard</h2>
+        <button id="refresh-dashboard" type="button" class="secondary">Refresh statistics</button>
+      </div>
+      <p id="dashboard-status" role="status" aria-live="polite">Loading statistics...</p>
+      <div id="dashboard-data" hidden>
+        <div class="stats">
+          <div class="stat">Website visitors<strong id="stat-visitors"></strong><span class="note">Unique consenting browsers</span></div>
+          <div class="stat">Demo players<strong id="stat-demo"></strong><span class="note">Unique browsers launching a demo</span></div>
+          <div class="stat">Game buyers<strong id="stat-buyers"></strong><span class="note">Unique emails on confirmed live purchases</span></div>
+          <div class="stat">Video viewers<strong id="stat-videos"></strong><span class="note">Unique browsers with playback started</span></div>
+        </div>
+        <p id="dashboard-period" class="note"></p>
+        <p class="note">Audience counts are estimates, not identified people: different devices count separately, shared devices count once, and declined/blocked statistics are not included. Demo launches do not prove gameplay or completion, and visits directly to the separate demo host are not included. Purchases include existing confirmed live orders; pending, failed and sandbox payments are excluded.</p>
+        <h3>Last 30 days (UTC)</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Date</th><th scope="col">Visitors</th><th scope="col">Demo players</th><th scope="col">Buyers</th><th scope="col">Video viewers</th></tr></thead>
+            <tbody id="dashboard-daily"></tbody>
+          </table>
+        </div>
+        <h3>Video audience</h3>
+        <p class="note">Unique consenting browsers per video, counted when playback actually starts.</p>
+        <ul id="dashboard-videos"></ul>
+      </div>
+    </section>
     <div class="panel">
       <h2>Publishing</h2>
       <p>Uploads are public and are for free content only. Save a draft on this PC, or publish a content-only Git commit to the main branch.</p>
-      <p class="note">The editor and website changes must be reviewed and deployed once before publishing works. A push starts a hosting deployment; it may take a few minutes. Payments and paid-game access are not available.</p>
+      <p class="note">A push starts a hosting deployment; it may take a few minutes. This editor cannot change payments or paid-game access.</p>
       <button id="logout" type="button" class="secondary">Sign out</button>
     </div>
     <form id="content-form">
