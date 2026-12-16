@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import MovingStars from "./MovingStars";
+import { UpcomingGames } from "@/components/UpcomingGames";
 import { projects } from "@/lib/projects";
 import website from "@/content/website.json";
 
@@ -70,6 +71,10 @@ export default function IAMAnimatedWebsite() {
 
             <a href="#projects" className="hover:text-cyan-400">
               Projects
+            </a>
+
+            <a href="#wishlist" className="hover:text-cyan-400">
+              Wishlist
             </a>
 
             <a href="#gallery" className="hover:text-cyan-400">
@@ -132,6 +137,13 @@ export default function IAMAnimatedWebsite() {
               Explore Projects 🚀
             </Link>
 
+            <Link
+              href="#wishlist"
+              className="rounded-2xl border border-cyan-500/40 px-10 py-5 text-xl font-bold text-cyan-300 transition hover:bg-cyan-500 hover:text-black"
+            >
+              Upcoming Games
+            </Link>
+
             <a
               href="mailto:kinglordian1@gmail.com"
               className="rounded-2xl border border-cyan-500/40 px-10 py-5 text-xl transition hover:bg-cyan-500 hover:text-black"
@@ -151,6 +163,8 @@ export default function IAMAnimatedWebsite() {
           </div>
         </div>
       </section>
+
+      <UpcomingGames />
 
       {/* PROJECTS */}
       <section id="projects" className="px-6 py-24">

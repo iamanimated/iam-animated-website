@@ -73,6 +73,35 @@ async function loadDashboard() {
 
 refreshDashboard.addEventListener("click", loadDashboard);
 
+async function loadWishlists() {
+    const status = document.getElementById("wishlist-status");
+    const list = document.getElementById("wishlist-counts");
+    const refresh = document.getElementById("refresh-wishlist");
+    refresh.disabled = true;
+    status.textContent = "Loading wishlists...";
+    list.replaceChildren();
+    try {
+        const counts = await request("/api/wishlist-counts");
+        for (const [id, title] of [
+            ["dimension-walker-continuation", "The Dimension Walker Continuation"],
+            ["zombie-outbreak", "The Zombie Outbreak (2D)"],
+            ["dimension-walker-va", "The Dimension Walker VA (3D)"],
+            ["zombie-outbreak-va", "The Zombie Outbreak VA (3D)"],
+        ]) {
+            const item = document.createElement("li");
+            item.textContent = `${title}: ${new Intl.NumberFormat().format(counts[id] ?? 0)}`;
+            list.append(item);
+        }
+        status.textContent = "Wishlist counts updated.";
+    } catch (error) {
+        status.textContent = error.message;
+    } finally {
+        refresh.disabled = false;
+    }
+}
+
+document.getElementById("refresh-wishlist").addEventListener("click", loadWishlists);
+
 function showMessage(text, isError = false) {
     message.textContent = text;
     message.className = isError ? "error" : "success";
@@ -294,6 +323,7 @@ async function loadContent() {
     login.hidden = true;
     editor.hidden = false;
     await loadDashboard();
+    await loadWishlists();
 }
 
 login.addEventListener("submit", async (event) => {

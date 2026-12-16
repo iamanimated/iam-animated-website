@@ -80,6 +80,29 @@ Restart `npm run website-admin` after updating its files. Dashboard failures sho
 an explicit error instead of misleading zeroes. Refresh statistics to fetch new
 totals. The dashboard neither changes payment confirmation nor grants downloads.
 
+## Upcoming game wishlists
+
+The homepage lists the four upcoming games in `lib/wishlist.ts`. Visitors can
+submit an email with explicit consent to record interest; there is no payment,
+email verification, automatic notification, or public subscriber list. Duplicate
+game/email pairs count once, but submissions may include false addresses. The
+signed-in local admin sees per-game counts. To remove an address when requested,
+use the website Supabase SQL Editor with a parameterized query or safely quoted
+email to delete its matching rows from `public.website_wishlists`; never expose
+the list publicly. Remove only the requested game(s). Emails are retained until
+removal is requested; the form links to the site's contact email for requests.
+
+Run `supabase/migrations/20261216_wishlist.sql` in the website Supabase project
+after the audience dashboard migration. The existing website service role calls
+the private join function; no public role can read addresses or write directly.
+The signed-in website admin can read counts only. Requests are rate-limited per
+Vercel-provided client IP using a daily HMAC identifier; raw IPs are not stored.
+The join endpoint requires Vercel's trusted client IP header and therefore needs
+an explicit test header when testing locally. Restart the local admin after
+updating it. Release emails require a separate verified opt-in and delivery
+system before they can be enabled; do not send messages from these unverified
+submissions.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More

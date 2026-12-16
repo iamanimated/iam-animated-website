@@ -235,6 +235,14 @@ async function main() {
                 }
                 return reply(res, 200, data);
             }
+            if (req.method === "GET" && url.pathname === "/api/wishlist-counts") {
+                const { data, error } = await client.rpc("website_wishlist_counts");
+                if (error) {
+                    console.error("Wishlist dashboard error:", error.message);
+                    return reply(res, 503, { error: "Wishlist counts unavailable. Check the wishlist database setup." });
+                }
+                return reply(res, 200, data);
+            }
             if (req.method === "POST" && url.pathname === "/api/upload") {
                 const ext = (url.searchParams.get("ext") || "").toLowerCase();
                 if (!Object.hasOwn(types, ext)) return reply(res, 400, { error: "Unsupported file type." });
