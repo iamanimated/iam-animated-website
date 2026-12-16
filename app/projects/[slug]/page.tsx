@@ -90,39 +90,12 @@ export default async function ProjectPage({
                     <BuyGame productId={product.id} price={product.amount} testMode={process.env.PAYFAST_MODE !== "live"} platforms={availablePlatforms(product)} />
                 )}
 
-                {project.slug === "dimension-walker" && (
-                    <section className="mt-16" aria-labelledby="gameplay-heading">
-                        <h2 id="gameplay-heading" className="mb-8 text-3xl font-black">Gameplay highlights</h2>
-                        <div className="grid gap-6 md:grid-cols-3">
-                            {[
-                                { stage: 2, title: "Ruins of the emerald portal" },
-                                { stage: 6, title: "Island waterfalls" },
-                                { stage: 11, title: "Through the ice caves" },
-                            ].map(({ stage, title }) => (
-                                <figure key={stage} className="overflow-hidden rounded-2xl border border-cyan-500/20 bg-slate-950">
-                                    <video
-                                        className="aspect-video w-full bg-black"
-                                        controls
-                                        playsInline
-                                        preload="none"
-                                        aria-label={`Stage ${stage} gameplay — ${title}`}
-                                        poster={`/gameplay/stage-${stage}.webp`}
-                                        src={`/gameplay/stage-${stage}.mp4`}
-                                    />
-                                    <figcaption className="p-4">
-                                        <span className="text-xs font-bold uppercase tracking-widest text-cyan-300">Stage {stage} · 0:18</span>
-                                        <h3 className="mt-1 text-lg font-bold">{title}</h3>
-                                    </figcaption>
-                                </figure>
-                            ))}
-                        </div>
-                    </section>
-                )}
-
                 <div className="mt-16">
                     <div className="mb-8 flex items-center gap-3">
                         <ImageIcon className="h-7 w-7 text-cyan-400" />
-                        <h2 className="text-3xl font-black">Project Media</h2>
+                        <h2 id="gameplay-heading" className="text-3xl font-black">
+                            {slug === "dimension-walker" ? "Stage gameplay" : "Project Media"}
+                        </h2>
                     </div>
 
                     {project.media.length > 0 ? (
@@ -136,7 +109,7 @@ export default async function ProjectPage({
                                         {/\.(mp4|webm|mov)(?:[?#]|$)/i.test(media) ? (
                                             <video src={media} controls playsInline preload="metadata" className="h-full w-full object-contain" />
                                         ) : project.mediaVideos?.[media] ? (
-                                            <MediaCover cover={media} video={project.mediaVideos[media]} title={`${project.title} video ${index + 1}`} />
+                                            <MediaCover cover={media} video={project.mediaVideos[media]} title={slug === "dimension-walker" ? `Stage ${index + 1} gameplay` : `${project.title} video ${index + 1}`} />
                                         ) : (
                                             <Image
                                                 src={media}
@@ -147,6 +120,9 @@ export default async function ProjectPage({
                                             />
                                         )}
                                     </div>
+                                    {slug === "dimension-walker" && (
+                                        <p className="px-4 py-3 font-bold text-cyan-300">Stage {index + 1}</p>
+                                    )}
                                 </div>
                             ))}
                         </div>
