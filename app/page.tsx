@@ -64,7 +64,7 @@ export default function IAMAnimatedWebsite() {
             </h1>
           </div>
 
-          <div className="hidden gap-8 md:flex">
+          <div className="hidden gap-4 md:flex lg:gap-8">
             <a href="#home" className="hover:text-cyan-400">
               Home
             </a>
