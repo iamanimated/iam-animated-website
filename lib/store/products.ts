@@ -8,6 +8,8 @@ export type Product = {
     description: string;
     /** Price in South African rand, e.g. "69.00". */
     amount: string;
+    /** True while payments are unavailable: hides the buy form and blocks new checkouts. */
+    salesPaused: boolean;
     /** Object keys of available builds inside the private R2 bucket. */
     fileKeys: Partial<Record<DesktopPlatform, string>>;
 };
@@ -25,6 +27,8 @@ export const products: Product[] = [
         name: "THE DIMENSION WALKER - Full Game",
         description: "Full game unlock (all levels). Levels 1-3 stay free.",
         amount: "69.00",
+        // Payfast is not accepting payments on the merchant account. Set to false once it is verified.
+        salesPaused: true,
         fileKeys: {
             windows: cleanKey(process.env.DIMENSION_WALKER_FILE_KEY) || "dimension-walker/TheDimensionWalker-Full.zip",
             macos: cleanKey(process.env.DIMENSION_WALKER_MACOS_FILE_KEY),

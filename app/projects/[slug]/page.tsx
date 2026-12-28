@@ -6,6 +6,7 @@ import MovingStars from "@/app/MovingStars";
 import { BrowserGame } from "@/components/BrowserGame";
 import { BuyGame } from "@/components/BuyGame";
 import { MediaCover } from "@/components/MediaCover";
+import { SalesPaused } from "@/components/SalesPaused";
 import { TrackedVideo } from "@/components/TrackedVideo";
 import { projects } from "@/lib/projects";
 import { availablePlatforms, getProductForProject } from "@/lib/store/products";
@@ -88,7 +89,8 @@ export default async function ProjectPage({
                         allowPurchaseLinks={project.slug === "dimension-walker" && project.playUrl === "https://dimension-walker-demo.vercel.app"}
                     />
                 )}
-                {product && (
+                {product?.salesPaused && <SalesPaused />}
+                {product && !product.salesPaused && (
                     <BuyGame productId={product.id} price={product.amount} testMode={process.env.PAYFAST_MODE !== "live"} platforms={availablePlatforms(product)} />
                 )}
 

@@ -27,6 +27,10 @@ export async function POST(request: NextRequest) {
         return Response.json({ error: "This product is not available." }, { status: 404 });
     }
 
+    if (product.salesPaused) {
+        return Response.json({ error: "The full game will be back soon. Payments are paused for now." }, { status: 503 });
+    }
+
     if (!storeConfigured() || !payfastConfigured()) {
         return Response.json({ error: "The store is not switched on yet. Please try again soon." }, { status: 503 });
     }
